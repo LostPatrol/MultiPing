@@ -1,0 +1,6 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "4.27",
+  "Description": "Editor authoring project for the Multi-Ping Blueprint Pak.",
+  "Modules": [{ "Name": "FSD", "Type": "Runtime", "LoadingPhase": "Default" }]
+}

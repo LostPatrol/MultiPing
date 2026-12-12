@@ -1,0 +1,7 @@
+# Ignore generated builds and private test evidence.
+/dist/
+/agent/
+/engine/FSD/Binaries/
+/engine/FSD/Content/
+/engine/FSD/Intermediate/
+/engine/FSD/Saved/
