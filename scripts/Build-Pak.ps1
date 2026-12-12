@@ -7,7 +7,7 @@ param(
     [switch]$HostSharing,
     [ValidateRange(1,12)][int]$Capacity = 3,
     [ValidateRange(1,300)][int]$Lifetime = 20,
-    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '0.2.0'
+    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '0.2.1'
 )
 
 $ErrorActionPreference = 'Stop'

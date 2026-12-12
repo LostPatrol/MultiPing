@@ -15,6 +15,13 @@ void PrepareSpheres(FPingGraph& G, UClass* View, Pin* Record, Pin* Marker)
                    {{TEXT("bManualAttachment"), TEXT("true")}, {TEXT("RelativeTransform"), Transform}}, G.Self());
         Port(Add, TEXT("Class"))->DefaultObject = UStaticMeshComponent::StaticClass();
         auto* Piece = G.Cast(Port(Add, TEXT("ReturnValue")), UStaticMeshComponent::StaticClass());
+        // The outer layer keeps the native ball's local identity after the game replaces it.
+        G.If(G.Calc(TEXT("EqualEqual_IntInt"), I, TEXT("0")), [&] {
+            auto* Name = G.Value(System::StaticClass(), TEXT("GetObjectName"), {{TEXT("Object"), Marker}});
+            auto* Tag = G.Str(TEXT("Conv_StringToName"), {{TEXT("InString"), Name}});
+            auto* Tags = G.Get(TEXT("ComponentTags"), Piece, UActorComponent::StaticClass());
+            G.Call(Arrays::StaticClass(), TEXT("Array_Add"), {{TEXT("TargetArray"), Tags}, {TEXT("NewItem"), Tag}});
+        });
         G.Call(USceneComponent::StaticClass(), TEXT("SetHiddenInGame"), {{TEXT("NewHidden"), TEXT("true")}}, Piece);
         G.Call(UPrimitiveComponent::StaticClass(), TEXT("SetCollisionEnabled"),
                {{TEXT("NewType"), TEXT("NoCollision")}}, Piece);

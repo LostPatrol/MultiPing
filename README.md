@@ -21,12 +21,15 @@ Both variants are Blueprint Paks. Neither requires UE4SS, a custom DLL or Mod Hu
 - The default lifetime is 20 seconds. Only players with the mod see the number and elapsed time.
 - The Client version reuses the game's sphere mesh and class material for earlier hits. It preserves the normal duration of sounds, outlines and target commands.
 - The Host variant leaves the original pointer slot alone in solo play.
+- [Tactical Ping Wheel](https://github.com/LostPatrol/TacticalPingWheel) v0.2.0 or later can show a separate warning, question or regroup badge above each annotated ball. The wheel is optional.
 
 ## 中文使用说明
 
 用 MINT 导入一个版本。想在自己屏幕上保留队友的多个光球，选 **Client**。自己开房并希望未装 Mod 的队友也能看到多个原版光球，选 **Host**。两版都能在本机显示玩家名、序号和已过秒数，同一台机器只装其一。
 
-照常用激光笔标记。每人保留最近 3 处，持续 20 秒。重复标记同一个角色或距离上次落点 35 厘米以内的位置会刷新该点。序号按本机本局收到的标记累加，刷新也会计数。中途加入时，序号和时间可能与队友不同。
+照常用激光笔标记。每人保留最近 3 处，持续 20 秒。重复标记同一个角色或距离已有落点 35 厘米以内的位置会刷新该点。序号按本机本局收到的标记累加，刷新也会计数。中途加入时，序号和时间可能与队友不同。
+
+搭配 Tactical Ping Wheel v0.2.0 或更新版本时，每个带类型的标记会独立保留警告、疑问或集合图标。只用 Multi-Ping 也能正常保留光球、编号和时间。
 
 ## Build
 

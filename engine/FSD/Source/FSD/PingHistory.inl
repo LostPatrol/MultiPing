@@ -215,5 +215,7 @@ void MakeHistory(UClass* View, int32 Capacity, int32 Lifetime, bool Share)
         End.Call(UWidget::StaticClass(), TEXT("RemoveFromParent"), {}, End.At(TEXT("Records"), I));
     });
     CompilePing(BP);
+    // Let optional HUDs locate this local history without a hard package dependency.
+    BP->GeneratedClass->GetDefaultObject<AActor>()->Tags.AddUnique(TEXT("MultiPing.History"));
     Save(BP, InitPath);
 }
